@@ -33,3 +33,14 @@ def route(code) -> dict | None:
 def flight_paths() -> list:
     ### validated flight tracks. GET /api/paths
     return _paths()
+
+
+@lru_cache(maxsize=1)
+def all_airports() -> set[str]:
+    """
+    :return: Set of all airports returned by all_routes()
+    """
+    return {airport for _route in all_routes() for airport in _route["route"].split("-")}
+
+if __name__ == '__main__':
+    print(all_airports())

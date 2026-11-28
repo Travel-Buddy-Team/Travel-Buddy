@@ -5,6 +5,8 @@ Main entry point for the application
 from flask import Blueprint, render_template
 import logging
 
+from TravelBuddy.web.data import all_airports
+
 logger = logging.getLogger(__name__)
 
 home = Blueprint("home", __name__, url_prefix="/")
@@ -12,7 +14,9 @@ home = Blueprint("home", __name__, url_prefix="/")
 
 @home.route("/")
 def index():
-    return render_template("core/index.html")
+    return render_template("core/index.html", context={
+        "airports": all_airports()
+    })
 
 
 @home.route("/route")

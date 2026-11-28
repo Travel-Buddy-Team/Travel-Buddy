@@ -11,7 +11,7 @@
         <ul>
             <li><a href="{{ url_for("home.index") }}">← Back</a></li>
             <li class="push-right">
-                <p><span id="val1">--</span> → <span id="val2">--</span></p>
+                <p><span id="fromAirportCodeSpan">--</span> → <span id="toAirportCodeSpan">--</span></p>
             </li>
         </ul>
         <div class="route-box">
@@ -21,16 +21,16 @@
         <div class="main-box">
             <p style="font-size: 24px; text-align: left; margin: 0 0 20px 0;">Passed Search Values</p>
             <div style="line-height: 2;">
-                <p>Date: <span id="val3" style="color: #687992;">--</span></p>
-                <p>Connection?: <span id="val4" style="color: #687992;">--</span></p>
+                <p>Date: <span id="flightDateSpan" style="color: #687992;">--</span></p>
+                <p>Connection?: <span id="hasConnectionSpan" style="color: #687992;">--</span></p>
             </div>
         </div>
         <script>
             const params = new URLSearchParams(window.location.search);
-            if (params.get('param1')) document.getElementById('val1').textContent = params.get('param1');
-            if (params.get('param2')) document.getElementById('val2').textContent = params.get('param2');
-            if (params.get('param3')) document.getElementById('val3').textContent = params.get('param3');
-            if (params.get('param4')) document.getElementById('val4').textContent = params.get('param4');
+            if (params.get('fromAirportCode')) document.getElementById('fromAirportCodeSpan').textContent = params.get('fromAirportCode');
+            if (params.get('toAirportCode')) document.getElementById('toAirportCodeSpan').textContent = params.get('toAirportCode');
+            if (params.get('flightDate')) document.getElementById('flightDateSpan').textContent = params.get('flightDate');
+            if (params.get('hasConnection')) document.getElementById('hasConnectionSpan').textContent = params.get('hasConnection');
         </script>
         <hr class="horizontal-line">
         <h4>DISRUPTION HISTORY</h4>
