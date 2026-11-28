@@ -8,8 +8,8 @@ def api_routes():
     return jsonify(all_routes()), 200
 
 
-@api.route("route/<route_name>")
-def api_route(route_name: str):
+@api.route("routes/<route_name>")
+def api_routes(route_name: str):
     routes_data = route(route_name)
 
     if not routes_data:
