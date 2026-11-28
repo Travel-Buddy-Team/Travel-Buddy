@@ -109,7 +109,7 @@ ul li a:hover {
     align-items: center;
 }
 
-.search-form input {
+.search-form input, .search-form select {
     background-color: #1E2127;
     border: 1px solid #454B57;
     color: #ffffff;
@@ -121,6 +121,10 @@ ul li a:hover {
     text-align: center;
     outline: none;
     height: 150px;
+}
+
+.search-form select > option {
+    font-size: 1rem;
 }
 
 .search-grid input:focus {
