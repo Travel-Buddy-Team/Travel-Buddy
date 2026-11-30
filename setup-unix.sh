@@ -17,5 +17,12 @@ source .venv/bin/activate
 echo "Installing requirements."
 python -m pip install -e .
 cd $OWD
+
+echo "Downloading Data."
+python "$SCRIPT_DIR/src/TravelBuddy/utils/data_fetch.py"
+
+echo "Making arcs"
+python "$SCRIPT_DIR/src/TravelBuddy/utils/make_arcs.py"
+
 echo "Setup Complete"
 
