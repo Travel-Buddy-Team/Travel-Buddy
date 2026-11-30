@@ -40,11 +40,27 @@
                 </label>
             </div>
             <div class="row-bottom">
-                <input type="text" name="flightDate" placeholder="Date" required>
-                <input type="text"
-                       name="hasConnection"
-                       placeholder="My trip has a connection"
-                       required>
+                <input type="date" name="flightDate" placeholder="Date" required>
+                <div class="connectionCheckbox">
+                    <label>
+                        <span>My Flight Has A Connection</span>
+                        <input type="checkbox"
+                               name="hasConnection"
+                               placeholder="">
+                    </label>
+                </div>
+                <div class="connection-dropdown">
+                <label>
+                        <select name="via">
+                            <option>Via</option>
+                            {% for airport in context.airports %}
+                                <option value="{{ airport }}">{{ airport | upper }}</option>
+                            {% endfor %}
+                        </select>
+
+                </label>
+                    <input type="number" name="layoverMinutes" placeholder="Layover Minutes">
+                </div>
                 <button type="submit" class="submit-btn">Check Route</button>
             </div>
         </form>
