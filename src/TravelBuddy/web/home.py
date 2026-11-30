@@ -2,7 +2,7 @@
 Main entry point for the application
 """
 
-from flask import Blueprint, render_template
+from flask import Blueprint, render_template, request
 import logging
 
 from TravelBuddy.web.data import all_airports
@@ -19,8 +19,15 @@ def index():
     })
 
 
-@home.route("/route")
+@home.route("/route", methods=["POST"])
 def route():
+    to_airport_code = request.form.get("toAirportCode")
+    from_airport_code = request.form.get("fromAirportCode")
+    flight_date = request.form.get("flightDate")
+    via = request.form.get("via")
+    layover_minutes = request.form.get("layoverMinutes")
+
+    print(f"{to_airport_code=} {from_airport_code=} {flight_date=} {via=} {layover_minutes=}")
     return render_template("core/route.html")
 
 
