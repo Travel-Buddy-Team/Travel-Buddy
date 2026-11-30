@@ -3,9 +3,18 @@
 import csv, json
 from TravelBuddy.utils.paths import ARCS, PATHS, WORLD_ROUTES, OPENFLIGHTS
 
-US = {"United States", "Puerto Rico", "Virgin Islands", "Guam", "Northern Mariana Islands", "American Samoa"}
+US = {
+    "United States",
+    "Puerto Rico",
+    "Virgin Islands",
+    "Guam",
+    "Northern Mariana Islands",
+    "American Samoa",
+}
 us = set()
-for r in csv.reader((OPENFLIGHTS / "airports.dat").read_text(encoding="utf-8").splitlines()):
+for r in csv.reader(
+    (OPENFLIGHTS / "airports.dat").read_text(encoding="utf-8").splitlines()
+):
     if len(r) > 8 and r[4] not in ("", "\\N") and r[3] in US:
         us.add(r[4])
 
@@ -23,8 +32,10 @@ print(f"  US-domestic     : {len(dom)}   (must be 0)")
 print(f"  US gateways     : {len(gate)}")
 print(f"  clash with BTS  : {len(clash)}   (must be 0)")
 print(f"BTS arcs          : {len(a)} directed / {len(measured)} pairs")
-print(f"OpenSky tracks    : {len(p)}  all on BTS routes: "
-      f"{ {x['route'] for x in p} <= {x['route'] for x in a} }")
+print(
+    f"OpenSky tracks    : {len(p)}  all on BTS routes: "
+    f"{ {x['route'] for x in p} <= {x['route'] for x in a} }"
+)
 
 ok = not dom and not clash and len(w) and len(a)
 print("\n" + ("PASS" if ok else "FAIL"))

@@ -25,6 +25,7 @@ MAX_ARCS = 2000
 
 MIN_AIRLINES = 2
 
+
 def fetch(name):
     # dl one openflight .dat + cache under data/openflights/.
     cached = OPENFLIGHTS / name
@@ -43,6 +44,7 @@ def fetch(name):
     cached.write_text(text, encoding="utf-8")
     return text
 
+
 # bts considers territories as domestic but OpenFlights
 # lists each as its own coutnry. w/o this JFK-SJU would be considered
 # international when bts haS data for it
@@ -54,6 +56,7 @@ US_COUNTRIES = {
     "Northern Mariana Islands",
     "American Samoa",
 }
+
 
 def airports():
     # IATA code -> (lat, lng, is_us)
@@ -72,6 +75,7 @@ def airports():
     us = sum(1 for v in out.values() if v[2])
     print(f"{len(out)} airports with IATA + coords ({us} in US/territories)")
     return out
+
 
 def pairs(coords):
     # undirected airport pair -> number of airlines flying it
@@ -97,6 +101,7 @@ def pairs(coords):
         f"({domestic} US domestic skipped, {unresolved} unresolvable)"
     )
     return counts
+
 
 def main():
     coords = airports()
@@ -143,6 +148,7 @@ def main():
 
     WORLD_ROUTES.write_text(json.dumps(out))
     print(f"wrote {len(out)} world routes -> {WORLD_ROUTES}")
+
 
 if __name__ == "__main__":
     main()
