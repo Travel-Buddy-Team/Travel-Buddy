@@ -46,29 +46,6 @@
   }
  },
  {
-  "startLat": 37.618806,
-  "startLng": -122.375417,
-  "endLat": 33.942496,
-  "endLng": -118.408049,
-  "route": "SFO-LAX",
-  "flights": 3868,
-  "rate": 0.289,
-  "medianDelay": -2,
-  "byMonth": {
-   "2025-10": 0.264,
-   "2026-01": 0.15,
-   "2026-04": 0.31,
-   "2026-07": 0.387
-  },
-  "causes": {
-   "carrier": 12831,
-   "weather": 662,
-   "nas": 15140,
-   "security": 0,
-   "lateAircraft": 34801
-  }
- },
- {
   "startLat": 33.942496,
   "startLng": -118.408049,
   "endLat": 37.618806,
@@ -92,26 +69,26 @@
   }
  },
  {
-  "startLat": 33.942496,
-  "startLng": -118.408049,
-  "endLat": 40.639928,
-  "endLng": -73.778692,
-  "route": "LAX-JFK",
-  "flights": 3496,
-  "rate": 0.256,
-  "medianDelay": -9,
+  "startLat": 37.618806,
+  "startLng": -122.375417,
+  "endLat": 33.942496,
+  "endLng": -118.408049,
+  "route": "SFO-LAX",
+  "flights": 3868,
+  "rate": 0.289,
+  "medianDelay": -2,
   "byMonth": {
-   "2025-10": 0.183,
-   "2026-01": 0.295,
-   "2026-04": 0.147,
-   "2026-07": 0.394
+   "2025-10": 0.264,
+   "2026-01": 0.15,
+   "2026-04": 0.31,
+   "2026-07": 0.387
   },
   "causes": {
-   "carrier": 28404,
-   "weather": 834,
-   "nas": 15738,
-   "security": 170,
-   "lateAircraft": 24067
+   "carrier": 12831,
+   "weather": 662,
+   "nas": 15140,
+   "security": 0,
+   "lateAircraft": 34801
   }
  },
  {
@@ -135,6 +112,29 @@
    "nas": 16907,
    "security": 13,
    "lateAircraft": 21583
+  }
+ },
+ {
+  "startLat": 33.942496,
+  "startLng": -118.408049,
+  "endLat": 40.639928,
+  "endLng": -73.778692,
+  "route": "LAX-JFK",
+  "flights": 3496,
+  "rate": 0.256,
+  "medianDelay": -9,
+  "byMonth": {
+   "2025-10": 0.183,
+   "2026-01": 0.295,
+   "2026-04": 0.147,
+   "2026-07": 0.394
+  },
+  "causes": {
+   "carrier": 28404,
+   "weather": 834,
+   "nas": 15738,
+   "security": 170,
+   "lateAircraft": 24067
   }
  },
  {
@@ -414,29 +414,6 @@
   }
  },
  {
-  "startLat": 41.97694,
-  "startLng": -87.90815,
-  "endLat": 42.362944,
-  "endLng": -71.006389,
-  "route": "ORD-BOS",
-  "flights": 2622,
-  "rate": 0.369,
-  "medianDelay": -1,
-  "byMonth": {
-   "2025-10": 0.43,
-   "2026-01": 0.354,
-   "2026-04": 0.317,
-   "2026-07": 0.368
-  },
-  "causes": {
-   "carrier": 14382,
-   "weather": 1792,
-   "nas": 26968,
-   "security": 5,
-   "lateAircraft": 25793
-  }
- },
- {
   "startLat": 42.362944,
   "startLng": -71.006389,
   "endLat": 41.97694,
@@ -457,6 +434,29 @@
    "nas": 19791,
    "security": 0,
    "lateAircraft": 26099
+  }
+ },
+ {
+  "startLat": 41.97694,
+  "startLng": -87.90815,
+  "endLat": 42.362944,
+  "endLng": -71.006389,
+  "route": "ORD-BOS",
+  "flights": 2622,
+  "rate": 0.369,
+  "medianDelay": -1,
+  "byMonth": {
+   "2025-10": 0.43,
+   "2026-01": 0.354,
+   "2026-04": 0.317,
+   "2026-07": 0.368
+  },
+  "causes": {
+   "carrier": 14382,
+   "weather": 1792,
+   "nas": 26968,
+   "security": 5,
+   "lateAircraft": 25793
   }
  },
  {
@@ -851,29 +851,6 @@
   }
  },
  {
-  "startLat": 47.449889,
-  "startLng": -122.311778,
-  "endLat": 33.434278,
-  "endLng": -112.011583,
-  "route": "SEA-PHX",
-  "flights": 2428,
-  "rate": 0.215,
-  "medianDelay": -5,
-  "byMonth": {
-   "2025-10": 0.21,
-   "2026-01": 0.183,
-   "2026-04": 0.143,
-   "2026-07": 0.336
-  },
-  "causes": {
-   "carrier": 12201,
-   "weather": 255,
-   "nas": 6246,
-   "security": 129,
-   "lateAircraft": 9450
-  }
- },
- {
   "startLat": 21.317825,
   "startLng": -157.92025,
   "endLat": 19.738765,
@@ -894,6 +871,29 @@
    "nas": 1356,
    "security": 56,
    "lateAircraft": 4125
+  }
+ },
+ {
+  "startLat": 47.449889,
+  "startLng": -122.311778,
+  "endLat": 33.434278,
+  "endLng": -112.011583,
+  "route": "SEA-PHX",
+  "flights": 2428,
+  "rate": 0.215,
+  "medianDelay": -5,
+  "byMonth": {
+   "2025-10": 0.21,
+   "2026-01": 0.183,
+   "2026-04": 0.143,
+   "2026-07": 0.336
+  },
+  "causes": {
+   "carrier": 12201,
+   "weather": 255,
+   "nas": 6246,
+   "security": 129,
+   "lateAircraft": 9450
   }
  },
  {
@@ -1058,29 +1058,6 @@
   }
  },
  {
-  "startLat": 41.97694,
-  "startLng": -87.90815,
-  "endLat": 33.942496,
-  "endLng": -118.408049,
-  "route": "ORD-LAX",
-  "flights": 2328,
-  "rate": 0.302,
-  "medianDelay": -1,
-  "byMonth": {
-   "2025-10": 0.274,
-   "2026-01": 0.302,
-   "2026-04": 0.358,
-   "2026-07": 0.282
-  },
-  "causes": {
-   "carrier": 13646,
-   "weather": 3678,
-   "nas": 8187,
-   "security": 49,
-   "lateAircraft": 19984
-  }
- },
- {
   "startLat": 33.942496,
   "startLng": -118.408049,
   "endLat": 41.97694,
@@ -1101,6 +1078,29 @@
    "nas": 10293,
    "security": 0,
    "lateAircraft": 16806
+  }
+ },
+ {
+  "startLat": 41.97694,
+  "startLng": -87.90815,
+  "endLat": 33.942496,
+  "endLng": -118.408049,
+  "route": "ORD-LAX",
+  "flights": 2328,
+  "rate": 0.302,
+  "medianDelay": -1,
+  "byMonth": {
+   "2025-10": 0.274,
+   "2026-01": 0.302,
+   "2026-04": 0.358,
+   "2026-07": 0.282
+  },
+  "causes": {
+   "carrier": 13646,
+   "weather": 3678,
+   "nas": 8187,
+   "security": 49,
+   "lateAircraft": 19984
   }
  },
  {
@@ -1426,29 +1426,6 @@
   }
  },
  {
-  "startLat": 41.97694,
-  "startLng": -87.90815,
-  "endLat": 44.881972,
-  "endLng": -93.221778,
-  "route": "ORD-MSP",
-  "flights": 2172,
-  "rate": 0.291,
-  "medianDelay": -3,
-  "byMonth": {
-   "2025-10": 0.233,
-   "2026-01": 0.353,
-   "2026-04": 0.281,
-   "2026-07": 0.31
-  },
-  "causes": {
-   "carrier": 14442,
-   "weather": 7140,
-   "nas": 6820,
-   "security": 0,
-   "lateAircraft": 15915
-  }
- },
- {
   "startLat": 33.6367,
   "startLng": -84.427864,
   "endLat": 41.97694,
@@ -1469,6 +1446,29 @@
    "nas": 17276,
    "security": 30,
    "lateAircraft": 14384
+  }
+ },
+ {
+  "startLat": 41.97694,
+  "startLng": -87.90815,
+  "endLat": 44.881972,
+  "endLng": -93.221778,
+  "route": "ORD-MSP",
+  "flights": 2172,
+  "rate": 0.291,
+  "medianDelay": -3,
+  "byMonth": {
+   "2025-10": 0.233,
+   "2026-01": 0.353,
+   "2026-04": 0.281,
+   "2026-07": 0.31
+  },
+  "causes": {
+   "carrier": 14442,
+   "weather": 7140,
+   "nas": 6820,
+   "security": 0,
+   "lateAircraft": 15915
   }
  },
  {
@@ -1702,26 +1702,26 @@
   }
  },
  {
-  "startLat": 37.618806,
-  "startLng": -122.375417,
-  "endLat": 36.080343,
-  "endLng": -115.152449,
-  "route": "SFO-LAS",
+  "startLat": 40.692481,
+  "startLng": -74.168688,
+  "endLat": 33.6367,
+  "endLng": -84.427864,
+  "route": "EWR-ATL",
   "flights": 2096,
-  "rate": 0.312,
-  "medianDelay": -2,
+  "rate": 0.282,
+  "medianDelay": -8,
   "byMonth": {
-   "2025-10": 0.245,
-   "2026-01": 0.195,
-   "2026-04": 0.401,
-   "2026-07": 0.407
+   "2025-10": 0.299,
+   "2026-01": 0.269,
+   "2026-04": 0.148,
+   "2026-07": 0.415
   },
   "causes": {
-   "carrier": 9031,
-   "weather": 156,
-   "nas": 7059,
-   "security": 0,
-   "lateAircraft": 23084
+   "carrier": 12125,
+   "weather": 2962,
+   "nas": 9101,
+   "security": 28,
+   "lateAircraft": 14934
   }
  },
  {
@@ -1748,26 +1748,26 @@
   }
  },
  {
-  "startLat": 40.692481,
-  "startLng": -74.168688,
-  "endLat": 33.6367,
-  "endLng": -84.427864,
-  "route": "EWR-ATL",
+  "startLat": 37.618806,
+  "startLng": -122.375417,
+  "endLat": 36.080343,
+  "endLng": -115.152449,
+  "route": "SFO-LAS",
   "flights": 2096,
-  "rate": 0.282,
-  "medianDelay": -8,
+  "rate": 0.312,
+  "medianDelay": -2,
   "byMonth": {
-   "2025-10": 0.299,
-   "2026-01": 0.269,
-   "2026-04": 0.148,
-   "2026-07": 0.415
+   "2025-10": 0.245,
+   "2026-01": 0.195,
+   "2026-04": 0.401,
+   "2026-07": 0.407
   },
   "causes": {
-   "carrier": 12125,
-   "weather": 2962,
-   "nas": 9101,
-   "security": 28,
-   "lateAircraft": 14934
+   "carrier": 9031,
+   "weather": 156,
+   "nas": 7059,
+   "security": 0,
+   "lateAircraft": 23084
   }
  },
  {
@@ -1817,29 +1817,6 @@
   }
  },
  {
-  "startLat": 27.975469,
-  "startLng": -82.533248,
-  "endLat": 33.6367,
-  "endLng": -84.427864,
-  "route": "TPA-ATL",
-  "flights": 2092,
-  "rate": 0.217,
-  "medianDelay": -8,
-  "byMonth": {
-   "2025-10": 0.182,
-   "2026-01": 0.187,
-   "2026-04": 0.144,
-   "2026-07": 0.349
-  },
-  "causes": {
-   "carrier": 10601,
-   "weather": 1141,
-   "nas": 7367,
-   "security": 0,
-   "lateAircraft": 14456
-  }
- },
- {
   "startLat": 28.429394,
   "startLng": -81.308993,
   "endLat": 41.97694,
@@ -1860,6 +1837,29 @@
    "nas": 16450,
    "security": 59,
    "lateAircraft": 13976
+  }
+ },
+ {
+  "startLat": 27.975469,
+  "startLng": -82.533248,
+  "endLat": 33.6367,
+  "endLng": -84.427864,
+  "route": "TPA-ATL",
+  "flights": 2092,
+  "rate": 0.217,
+  "medianDelay": -8,
+  "byMonth": {
+   "2025-10": 0.182,
+   "2026-01": 0.187,
+   "2026-04": 0.144,
+   "2026-07": 0.349
+  },
+  "causes": {
+   "carrier": 10601,
+   "weather": 1141,
+   "nas": 7367,
+   "security": 0,
+   "lateAircraft": 14456
   }
  },
  {
@@ -2461,29 +2461,6 @@
   }
  },
  {
-  "startLat": 40.788393,
-  "startLng": -111.977773,
-  "endLat": 33.434278,
-  "endLng": -112.011583,
-  "route": "SLC-PHX",
-  "flights": 1935,
-  "rate": 0.181,
-  "medianDelay": -7,
-  "byMonth": {
-   "2025-10": 0.206,
-   "2026-01": 0.139,
-   "2026-04": 0.169,
-   "2026-07": 0.215
-  },
-  "causes": {
-   "carrier": 10690,
-   "weather": 450,
-   "nas": 2454,
-   "security": 0,
-   "lateAircraft": 11940
-  }
- },
- {
   "startLat": 33.434278,
   "startLng": -112.011583,
   "endLat": 40.788393,
@@ -2504,6 +2481,29 @@
    "nas": 1534,
    "security": 0,
    "lateAircraft": 9310
+  }
+ },
+ {
+  "startLat": 40.788393,
+  "startLng": -111.977773,
+  "endLat": 33.434278,
+  "endLng": -112.011583,
+  "route": "SLC-PHX",
+  "flights": 1935,
+  "rate": 0.181,
+  "medianDelay": -7,
+  "byMonth": {
+   "2025-10": 0.206,
+   "2026-01": 0.139,
+   "2026-04": 0.169,
+   "2026-07": 0.215
+  },
+  "causes": {
+   "carrier": 10690,
+   "weather": 450,
+   "nas": 2454,
+   "security": 0,
+   "lateAircraft": 11940
   }
  },
  {
@@ -2714,29 +2714,6 @@
   }
  },
  {
-  "startLat": 33.942496,
-  "startLng": -118.408049,
-  "endLat": 21.317825,
-  "endLng": -157.92025,
-  "route": "LAX-HNL",
-  "flights": 1884,
-  "rate": 0.286,
-  "medianDelay": 0,
-  "byMonth": {
-   "2025-10": 0.188,
-   "2026-01": 0.262,
-   "2026-04": 0.346,
-   "2026-07": 0.318
-  },
-  "causes": {
-   "carrier": 19785,
-   "weather": 353,
-   "nas": 4637,
-   "security": 0,
-   "lateAircraft": 12252
-  }
- },
- {
   "startLat": 21.317825,
   "startLng": -157.92025,
   "endLat": 33.942496,
@@ -2757,6 +2734,29 @@
    "nas": 2587,
    "security": 77,
    "lateAircraft": 8279
+  }
+ },
+ {
+  "startLat": 33.942496,
+  "startLng": -118.408049,
+  "endLat": 21.317825,
+  "endLng": -157.92025,
+  "route": "LAX-HNL",
+  "flights": 1884,
+  "rate": 0.286,
+  "medianDelay": 0,
+  "byMonth": {
+   "2025-10": 0.188,
+   "2026-01": 0.262,
+   "2026-04": 0.346,
+   "2026-07": 0.318
+  },
+  "causes": {
+   "carrier": 19785,
+   "weather": 353,
+   "nas": 4637,
+   "security": 0,
+   "lateAircraft": 12252
   }
  }
 ]
