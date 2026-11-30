@@ -55,7 +55,7 @@ overall = rates(df.groupby("route"))
 by_month = rates(df.groupby(["route", "period"]))
 causes = df.groupby("route")[CAUSES].sum()
 
-QS = [q / 100 for q in range(5, 100, 5)]  # 5th -> 95th percentile
+QS = [q / 100 for q in range(5, 100, 5)] + [0.97, 0.99]   # 5th -> 99
 
 
 def quantiles(grouped):
@@ -69,7 +69,7 @@ arr_q = quantiles(df.groupby("route").ArrDelay)
 
 top = (
     overall[overall.flights >= MIN_FLIGHTS]
-    .sort_values("flights", ascending=False)
+    .sort_values(["flights", "route"], ascending=[False, True])
     .head(TOP_N)
     .reset_index()
 )
