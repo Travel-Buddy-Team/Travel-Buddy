@@ -2,7 +2,7 @@
 import json
 from functools import lru_cache
 
-from TravelBuddy.utils.paths import ARCS, DELAYS, PATHS
+from TravelBuddy.utils.paths import ARCS, DELAYS, PATHS, SCHEDULES
 
 MIN_FLIGHTS = 200
 
@@ -66,3 +66,35 @@ def miss_probability(code, layover_minutes):
         return None
     pts = sorted((float(v), int(p)) for p, v in prof["arr"].items())
     return round(1 - _percentile_at(pts, layover_minutes), 3)
+
+@lru_cache(maxsize=1)
+def _schedules():
+    return json.loads(SCHEDULES.read_text())
+
+def schedule(code):
+    # real scheduled depart for a route from BTS. none if unknown
+    return _schedules().get(code.upper())
+
+def _shift(clock, minutes):
+    # add mins to "HH:MM" string, wrapping past midnight
+    h, m = (int(x) for x in clock.split(":"))
+    total = (h * 60 + m + int(round(minutes))) % (24 * 60)
+    return f"{total // 60:02d}:{total % 60:02d}"
+
+
+def leg_band(code, dep_clock, arr_clock, low="10", high="90"):
+# ONE leg w/ scheduled times + delay band around them
+    # delay_profile percentiles are MINS relative to schedule, negative
+    # is early, so added to the scheduled clock time
+    prof = delay_profile(code)
+    if not prof:
+        return None
+    return {
+        "route": code.upper(),
+        "schedDep": dep_clock,
+        "depP10": _shift(dep_clock, prof["dep"][low]),
+        "depP90": _shift(dep_clock, prof["dep"][high]),
+        "schedArr": arr_clock,
+        "arrP10": _shift(arr_clock, prof["arr"][low]),
+        "arrP90": _shift(arr_clock, prof["arr"][high]),
+    }

@@ -13,6 +13,7 @@ ARCS = FIXTURES / "arcs.json"
 PATHS = FIXTURES / "paths.json"
 ROUTES = FIXTURES / "routes.txt"
 DELAYS = FIXTURES / "delays.json"
+SCHEDULES = FIXTURES / "schedules.json"
 WORLD_ROUTES = FIXTURES / "world_routes.json"
 
 BTS_GLOB = str(DATA / "On_Time_Reporting_Carrier*.csv")
