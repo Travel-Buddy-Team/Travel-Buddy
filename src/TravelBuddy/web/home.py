@@ -27,8 +27,15 @@ def route():
     via = request.form.get("via")
     layover_minutes = request.form.get("layoverMinutes")
 
+    flight = {
+        "toAirportCode": to_airport_code,
+        "fromAirportCode": from_airport_code,
+        "flightDate": flight_date,
+        "via": via,
+        "layover_minutes": layover_minutes
+    }
     print(f"{to_airport_code=} {from_airport_code=} {flight_date=} {via=} {layover_minutes=}")
-    return render_template("core/route.html")
+    return render_template("core/route.html", flight=flight)
 
 
 @home.route("/globe")
