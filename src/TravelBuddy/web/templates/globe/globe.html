@@ -26,18 +26,11 @@
       <i style="width: 22px; height: 1px"></i><em>few</em>
       <i style="width: 22px; height: 4px"></i><em>many</em>
     </div>
-    <div class="title" id="world-row">
-      Grey - international
-    </div>
     <div class="note">
       Disrupted = arrived 15+ min late, diverted, or cancelled
     </div>
-    <div class="note">
-      Grey arcs: international network (No disruption data)
-    </div>
     <div class="hint">
       M — season &nbsp;·&nbsp; P - flight paths &nbsp;·&nbsp; A - airports
-      &nbsp;·&nbsp; C - international
     </div>
   </div>
   <div id="nav">
@@ -64,11 +57,6 @@
     type="hidden"
     id="fixtures-paths-url"
     value="{{ url_for('static', filename='globe/fixtures/paths.json') }}"
-  />
-  <input
-    type="hidden"
-    id="fixtures-world-url"
-    value="{{ url_for('static', filename='globe/fixtures/world_routes.json') }}"
   />
   <script defer src="https://cdn.jsdelivr.net/npm/globe.gl"></script>
   <script

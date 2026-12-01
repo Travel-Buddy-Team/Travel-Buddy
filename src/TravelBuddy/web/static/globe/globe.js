@@ -10,7 +10,7 @@ const LABELS = {
 function urlFrom(id) {
   const el = document.getElementById(id);
   if (!el) {
-    console.warn(`globe.js: no #${id} in the template. Skipping that layer`);
+    console.warn(`globe.js: no #${id} in the template -- skipping that layer`);
     return "";
   }
   return el.value;
@@ -20,18 +20,16 @@ const globe_im_url = urlFrom("globe-img-url");
 const earth_topology_url = ""; // TODO
 const fixtures_arcs_url = urlFrom("fixtures-arcs-url");
 const fixtures_paths_url = urlFrom("fixtures-paths-url");
-const fixtures_world_url = urlFrom("fixtures-world-url");
 
 console.log(globe_im_url);
 
 let periodIdx = 0,
   allArcs = [],
-  paths = [],
-  worldRoutes = [];
+  paths = [];
 let showPaths = false,
-  showAirports = false,
-  showWorld = true;
+  showAirports = false;
 
+// map page preselects a month by reloading this frame with ?month=
 const wanted = new URLSearchParams(location.search).get("month");
 if (wanted && PERIODS.includes(wanted)) periodIdx = PERIODS.indexOf(wanted);
 
@@ -39,16 +37,6 @@ const rateOf = (d) =>
   periodIdx === 0 ? d.rate : (d.byMonth[PERIODS[periodIdx]] ?? d.rate);
 const hue = (r, a) =>
   `hsla(${210 - Math.min(r / 0.7, 1) * 210}, 85%, 60%, ${a})`;
-
-// world routes are w/ OpenFlights + have no disruption
-// data so we don't want to take a color
-// grey mean 'connected but no stats'
-const WORLD_COLOR = "rgba(150,162,178,0.45)";
-// thin tube - setting this to null makes globe.gl draw plain lines which is cheaper if we raise MAX_ARCS in make_world_routes
-const WORLD_STROKE = 0.05;
-// how high grey arcs bow. globe.gl scales this by route length, so a transatlantic hop arcs high and a short one stays low
-// returning null from arcAltitude is what hands control
-const WORLD_BOW = 0.4;
 
 const world = Globe()(document.getElementById("globe"))
   .globeImageUrl(globe_im_url)
@@ -60,29 +48,29 @@ const world = Globe()(document.getElementById("globe"))
 
 world.globeMaterial().bumpScale = 2;
 world.globeMaterial().shininess = 12;
-world.controls().zoomSpeed = 2.5;
+// camera lock
+const C = world.controls();
+C.zoomSpeed = 2.5;
+C.enablePan = false;
+C.minDistance = 180;
+C.maxDistance = 400;
+C.minPolarAngle = Math.PI * 0.18;
+C.maxPolarAngle = Math.PI * 0.62;
+C.minAzimuthAngle = -Math.PI * 0.62;
+C.maxAzimuthAngle = -Math.PI * 0.12;
 
 world
-  // null hand this arc over to arcAltitudeAutoScale below
-  .arcAltitude((d) => (d.world ? null : 0.03 + rateOf(d) * 0.25))
-  .arcAltitudeAutoScale((d) => (d.world ? WORLD_BOW : 0))
-  .arcStroke((d) =>
-    d.world ? WORLD_STROKE : 0.03 + Math.sqrt(d.flights) / 500,
-  )
-  .arcColor((d) =>
-    d.world
-      ? [WORLD_COLOR, WORLD_COLOR]
-      : [hue(rateOf(d), 0.12), hue(rateOf(d), 0.65)],
-  )
-  .arcDashLength((d) => (d.world ? 1 : 0.25))
-  .arcDashGap((d) => (d.world ? 0 : 1))
-  .arcDashInitialGap((d) => (d.world ? 0 : Math.random()))
-  .arcDashAnimateTime((d) => (d.world ? 0 : 4000))
+  .arcAltitude((d) => 0.03 + rateOf(d) * 0.25)
+  .arcStroke((d) => 0.03 + Math.sqrt(d.flights) / 500)
+  .arcColor((d) => [hue(rateOf(d), 0.12), hue(rateOf(d), 0.65)])
+  .arcDashLength(0.25)
+  .arcDashGap(1)
+  .arcDashInitialGap(() => Math.random())
+  .arcDashAnimateTime(4000)
   .arcsTransitionDuration(0)
-  .arcLabel((d) =>
-    d.world
-      ? `${d.pair} — in the world network, not measured`
-      : `${d.route} — ${(rateOf(d) * 100).toFixed(0)}% disrupted · ${d.flights} flights`,
+  .arcLabel(
+    (d) =>
+      `${d.route} — ${(rateOf(d) * 100).toFixed(0)}% disrupted · ${d.flights} flights`,
   );
 
 world
@@ -129,16 +117,12 @@ function refresh() {
   const measured = showPaths
     ? allArcs.filter((a) => routes.has(a.route))
     : allArcs;
-  // world routes go first so measured arcs are drawn over the top
-  const arcs = showWorld ? [...worldRoutes, ...measured] : [...measured];
-  world.arcsData(arcs);
+  world.arcsData(measured);
   world.pathsData(showPaths ? paths : []);
   world.htmlElementsData(showAirports ? airportsFrom(allArcs) : []);
   // globe_panel.html reuses this script w/o legend so neither of these elements is guaranteed to exist
   const period = document.getElementById("period");
   if (period) period.textContent = LABELS[PERIODS[periodIdx]];
-  const worldRow = document.getElementById("world-row");
-  if (worldRow) worldRow.classList.toggle("off", !showWorld);
 }
 
 const VIEWS = {
@@ -173,9 +157,6 @@ function load(url, label, apply) {
 
 load(fixtures_arcs_url, "measured arcs", (d) => (allArcs = d));
 load(fixtures_paths_url, "flight paths", (d) => (paths = d));
-load(fixtures_world_url, "world routes", (d) => {
-  worldRoutes = d.map((a) => ({ ...a, world: true }));
-});
 
 document.addEventListener("keydown", (e) => {
   const k = e.key.toLowerCase();
@@ -190,10 +171,6 @@ document.addEventListener("keydown", (e) => {
   }
   if (k === "a") {
     showAirports = !showAirports;
-    refresh();
-  }
-  if (k === "c") {
-    showWorld = !showWorld;
     refresh();
   }
 });

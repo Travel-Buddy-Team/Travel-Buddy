@@ -35,11 +35,5 @@
   id="fixtures-paths-url"
   value="{{ url_for('static', filename='globe/fixtures/paths.json') }}"
 />
-<input
-  type="hidden"
-  id="fixtures-world-url"
-  value="{{ url_for('static', filename='globe/fixtures/world_routes.json') }}"
-/>
-
 <script src="https://cdn.jsdelivr.net/npm/globe.gl"></script>
 <script src="{{ url_for('static', filename='globe/globe.js') }}"></script>
