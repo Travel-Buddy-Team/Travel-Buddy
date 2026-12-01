@@ -34,6 +34,6 @@ def map_():
 def globe_panel():
     return render_template("globe/globe_panel.html")
 
-@home.route("/legend")
+@home.route("/legend", endpoint="legend")
 def legend():
     return render_template("globe/legend.html")
