@@ -192,40 +192,6 @@ body {
   margin-top: 8px;
 }
 
-#nav {
-  position: fixed;
-  right: 20px;
-  bottom: 20px;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-#nav button {
-  background: rgba(10, 12, 16, 0.85);
-  border: 1px solid #2a3038;
-  color: #d6dae0;
-  border-radius: 6px;
-  padding: 7px 10px;
-  font: inherit;
-  font-size: 12px;
-  cursor: pointer;
-  min-width: 104px;
-}
-#nav button:hover {
-  border-color: #49525e;
-  color: #fff;
-}
-#nav .pair {
-  display: flex;
-  gap: 6px;
-}
-#nav .pair button {
-  min-width: 0;
-  flex: 1;
-  font-size: 15px;
-  padding: 4px 0;
-}
-
 .apm {
   display: flex;
   flex-direction: column;

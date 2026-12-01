@@ -51,13 +51,13 @@ world.globeMaterial().shininess = 12;
 // camera lock
 const C = world.controls();
 C.zoomSpeed = 2.5;
+C.enableRotate = false;
 C.enablePan = false;
 C.minDistance = 180;
 C.maxDistance = 400;
-C.minPolarAngle = Math.PI * 0.18;
-C.maxPolarAngle = Math.PI * 0.62;
-C.minAzimuthAngle = -Math.PI * 0.62;
-C.maxAzimuthAngle = -Math.PI * 0.12;
+
+const US_VIEW = { lat: 39, lng: -98, altitude: 1.1 };
+world.pointOfView(US_VIEW);
 
 world
   .arcAltitude((d) => 0.03 + rateOf(d) * 0.25)
@@ -125,22 +125,6 @@ function refresh() {
   if (period) period.textContent = LABELS[PERIODS[periodIdx]];
 }
 
-const VIEWS = {
-  us: { lat: 39, lng: -98, altitude: 1.1 },
-  west: { lat: 37, lng: -115, altitude: 0.6 },
-  globe: { lat: 20, lng: -60, altitude: 2.5 },
-};
-function view(n) {
-  world.pointOfView(VIEWS[n], 1000);
-}
-function zoom(f) {
-  const p = world.pointOfView();
-  world.pointOfView(
-    { ...p, altitude: Math.min(4, Math.max(0.25, p.altitude * f)) },
-    300,
-  );
-}
-
 function load(url, label, apply) {
   if (!url) return;
   fetch(url)
@@ -163,7 +147,6 @@ document.addEventListener("keydown", (e) => {
   if (k === "p") {
     showPaths = !showPaths;
     refresh();
-    if (showPaths) view("west");
   }
   if (k === "m") {
     periodIdx = (periodIdx + 1) % PERIODS.length;
