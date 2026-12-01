@@ -33,3 +33,12 @@ def map_():
 @home.route("/globe_panel")
 def globe_panel():
     return render_template("globe/globe_panel.html")
+
+@home.route("/about")
+def about():
+    return render_template("core/about.html")
+
+
+@home.route("/trip")
+def trip():
+    return render_template("core/trip.html")
