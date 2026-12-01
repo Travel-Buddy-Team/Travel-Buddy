@@ -22,7 +22,7 @@ if errorlevel 1 (
 )
 
 echo Installing requirements.
-"%VENV_DIR%\Scripts\python.exe" -m pip install -e "%SCRIPT_DIR%"
+"%VENV_DIR%\Scripts\python.exe" -m pip install -e "%SCRIPT_DIR%."
 
 if errorlevel 1 (
     echo Error: Failed to install requirements.
