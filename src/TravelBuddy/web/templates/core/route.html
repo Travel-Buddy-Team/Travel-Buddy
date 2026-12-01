@@ -15,24 +15,138 @@
             </li>
         </ul>
         <div class="route-box">
-            <h2>Statisics go here!</h2>
-            <p>Based on a number of flights in a timeframe.</p>
+            <h2 id="headline">Looking up this route…</h2>
+            <p id="subhead">Based on US Bureau of Transportation Statistics on-time data.</p>
+        </div>
+        <div class="main-box" id="connection-box" hidden>
+            <p style="font-size: 24px; text-align: left; margin: 0 0 20px 0;">Connection risk</p>
+            <div id="connection-body" style="line-height: 2;"></div>
         </div>
         <div class="main-box">
-            <p style="font-size: 24px; text-align: left; margin: 0 0 20px 0;">Passed Search Values</p>
-            <div style="line-height: 2;">
-                <p>Date: <span id="val3" style="color: #687992;">--</span></p>
-                <p>Connection?: <span id="val4" style="color: #687992;">--</span></p>
-            </div>
+            <p style="font-size: 24px; text-align: left; margin: 0 0 20px 0;">Why flights are disrupted</p>
+            <div id="causes" style="line-height: 2;">--</div>
         </div>
-        <script>
-            const params = new URLSearchParams(window.location.search);
-            if (params.get('param1')) document.getElementById('val1').textContent = params.get('param1');
-            if (params.get('param2')) document.getElementById('val2').textContent = params.get('param2');
-            if (params.get('param3')) document.getElementById('val3').textContent = params.get('param3');
-            if (params.get('param4')) document.getElementById('val4').textContent = params.get('param4');
-        </script>
         <hr class="horizontal-line">
         <h4>DISRUPTION HISTORY</h4>
+        <div id="history" style="line-height: 2; max-width: 520px;">--</div>
+        <script>
+            const params = new URLSearchParams(window.location.search);
+            const origin = (params.get("fromAirportCode") || "").toUpperCase();
+            const dest = (params.get("toAirportCode") || "").toUpperCase();
+            const via = (params.get("via") || "").toUpperCase();
+            const layover = params.get("layover");
+
+            document.getElementById("val1").textContent = origin || "--";
+            document.getElementById("val2").textContent = dest || "--";
+
+            const pct = (x) => `${(x * 100).toFixed(0)}%`;
+            const MONTHS = {
+                "2025-10": "Oct 2025",
+                "2026-01": "Jan 2026",
+                "2026-04": "Apr 2026",
+                "2026-07": "Jul 2026",
+            };
+            const CAUSES = {
+                nas: "Air traffic control / capacity",
+                lateAircraft: "Late inbound aircraft",
+                carrier: "Airline operations",
+                weather: "Weather",
+                security: "Security",
+            };
+
+            function bar(label, value, max, note) {
+                const w = max > 0 ? Math.max(2, (value / max) * 100) : 0;
+                return `<div style="display:flex;align-items:center;gap:10px;margin:4px 0">
+                    <span style="width:170px;flex:none">${label}</span>
+                    <span style="flex:none;width:200px;background:#e6ebf2;border-radius:3px">
+                        <span style="display:block;width:${w}%;height:14px;background:#4a7ab8;border-radius:3px"></span>
+                    </span>
+                    <span style="color:#687992">${note}</span>
+                </div>`;
+            }
+
+            function showRoute(d) {
+                const worst = Object.entries(d.byMonth).sort((a, b) => b[1] - a[1])[0];
+                document.getElementById("headline").textContent =
+                    `${pct(d.rate)} of these flights are disrupted`;
+
+                let sub = `${d.flights.toLocaleString()} flights measured. `
+                    + `Median arrival delay ${d.medianDelay} min. `
+                    + `Worst month ${MONTHS[worst[0]] || worst[0]} at ${pct(worst[1])}.`;
+                if (d.belowThreshold) {
+                    sub += " Fewer than 200 flights.";
+                }
+                document.getElementById("subhead").textContent = sub;
+
+                const maxM = Math.max(...Object.values(d.byMonth));
+                document.getElementById("history").innerHTML = Object.keys(MONTHS)
+                    .filter((m) => m in d.byMonth)
+                    .map((m) => bar(MONTHS[m], d.byMonth[m], maxM, pct(d.byMonth[m])))
+                    .join("");
+
+                const entries = Object.entries(d.causes).sort((a, b) => b[1] - a[1]);
+                const total = entries.reduce((s, [, v]) => s + v, 0);
+                const maxC = entries[0][1];
+                document.getElementById("causes").innerHTML = entries
+                    .map(([k, v]) =>
+                        bar(CAUSES[k] || k, v, maxC,
+                            total ? `${pct(v / total)} of delay minutes` : "—"))
+                    .join("");
+            }
+
+            function showConnection(d) {
+                const k = d.connection;
+                const legs = d.legs
+                    .filter(Boolean)
+                    .map((L) => `<p><strong>${L.route}</strong> departs ${L.schedDep},
+                        arrives ${L.schedArr}
+                        <span style="color:#687992">
+                            (9 times in 10 it lands between ${L.arrP10} and ${L.arrP90})
+                        </span></p>`)
+                    .join("");
+                document.getElementById("connection-body").innerHTML = legs + `
+                    <p style="margin-top:16px">
+                      <strong style="font-size:20px">${pct(k.missProbability)}</strong>
+                      chance of missing this connection at ${k.airport}.
+                    </p>
+                    <p style="color:#687992">
+                      ${k.scheduledMinutes} min scheduled layover, minus
+                      ${k.minConnectionMinutes} min to change terminals =
+                      <strong>${k.usableMinutes} min</strong> of real slack.
+                    </p>`;
+                document.getElementById("connection-box").hidden = false;
+            }
+
+            function fail(msg) {
+                document.getElementById("headline").textContent = msg;
+                document.getElementById("subhead").textContent = "";
+            }
+
+            if (!origin || !dest) {
+                fail("No route selected.");
+            } else {
+                fetch(`/api/routes/${origin}-${dest}`)
+                    .then((r) => {
+                        if (r.status === 404) throw new Error("no-data");
+                        if (!r.ok) throw new Error(`HTTP ${r.status}`);
+                        return r.json();
+                    })
+                    .then(showRoute)
+                    .catch((e) => {
+                        console.error("route lookup failed:", e);
+                        fail(e.message === "no-data"
+                            ? `We don't have data for ${origin}-${dest}.`
+                            : "Could not reach the API.");
+                    });
+            }
+
+            if (via && origin && dest) {
+                const q = new URLSearchParams({ from: origin, via: via, to: dest });
+                fetch(`/api/connection?${q}`)
+                    .then((r) => (r.ok ? r.json() : null))
+                    .then((d) => d && showConnection(d))
+                    .catch((e) => console.error("connection lookup failed:", e));
+            }
+        </script>
     </body>
 </html>
