@@ -19,48 +19,18 @@
         <div class="main-box">
             <p>How reliable is your flight?</p>
         </div>
-        <form action="{{ url_for("home.route") }}" method="POST" class="search-form">
+        <form action="{{ url_for("home.route") }}" method="get" class="search-form">
             <div class="row-top">
-                <label>
-                        <select name="fromAirportCode">
-                            <option>From Airport</option>
-                            {% for airport in context.airports %}
-                                <option value="{{ airport }}">{{ airport | upper }}</option>
-                            {% endfor %}
-                        </select>
-                </label>
+                <input type="text" name="param1" placeholder="From Airport" required>
                 <div class="plane-display">✈️</div>
-                <label>
-                        <select name="toAirportCode">
-                            <option>To Airport</option>
-                            {% for airport in context.airports %}
-                                <option value="{{ airport }}">{{ airport | upper }}</option>
-                            {% endfor %}
-                        </select>
-                </label>
+                <input type="text" name="param2" placeholder="To Airport" required>
             </div>
             <div class="row-bottom">
-                <input type="date" name="flightDate" placeholder="Date" required>
-                <div class="connectionCheckbox">
-                    <label>
-                        <span>My Flight Has A Connection</span>
-                        <input type="checkbox"
-                               name="hasConnection"
-                               placeholder="">
-                    </label>
-                </div>
-                <div class="connection-dropdown">
-                <label>
-                        <select name="via">
-                            <option>Via</option>
-                            {% for airport in context.airports %}
-                                <option value="{{ airport }}">{{ airport | upper }}</option>
-                            {% endfor %}
-                        </select>
-
-                </label>
-                    <input type="number" name="layoverMinutes" placeholder="Layover Minutes">
-                </div>
+                <input type="text" name="param3" placeholder="Date" required>
+                <input type="text"
+                       name="param4"
+                       placeholder="My trip has a connection"
+                       required>
                 <button type="submit" class="submit-btn">Check Route</button>
             </div>
         </form>
