@@ -24,5 +24,11 @@ python "$SCRIPT_DIR/src/TravelBuddy/utils/data_fetch.py"
 echo "Making arcs"
 python "$SCRIPT_DIR/src/TravelBuddy/utils/make_arcs.py"
 
+echo "Building schedules"
+python "$SCRIPT_DIR/src/TravelBuddy/utils/make_schedules.py"
+
+echo "Building world routes"
+python "$SCRIPT_DIR/src/TravelBuddy/utils/make_world_routes.py"
+
 echo "Setup Complete"
 
