@@ -10,7 +10,7 @@ const LABELS = {
 function urlFrom(id) {
   const el = document.getElementById(id);
   if (!el) {
-    console.warn(`globe.js: no #${id} in the template -- skipping that layer`);
+    console.warn(`globe.js: no #${id} in the template. Skipping that layer`);
     return "";
   }
   return el.value;
@@ -31,6 +31,9 @@ let periodIdx = 0,
 let showPaths = false,
   showAirports = false,
   showWorld = true;
+
+const wanted = new URLSearchParams(location.search).get("month");
+if (wanted && PERIODS.includes(wanted)) periodIdx = PERIODS.indexOf(wanted);
 
 const rateOf = (d) =>
   periodIdx === 0 ? d.rate : (d.byMonth[PERIODS[periodIdx]] ?? d.rate);

@@ -17,45 +17,19 @@
         <div class="map-top-row">
             <div class="filters-box">
                 <h3>FILTERS</h3>
-                <div class="filter">
-                    <input type="checkbox" id="filter1" name="domestic" value="domestic">
-                    <label for="filter1">Domestic Only</label>
-                </div>
-                <div class="filter">
-                    <input type="checkbox" id="filter2" name="connection" value="connection">
-                    <label for="filter2">Has Connection</label>
-                </div>
                 <div class="dropdown">
-                    <select required>
-                        <option value="" disabled selected hidden>Airline</option>
-                        <option value="option1">Delta</option>
-                        <option value="option2">American Airlines</option>
-                        <option value="option3">Southwest Airlines</option>
-                    </select>
-                </div>
-                <div class="text-box">
-                    <input type="text" placeholder="Tail number">
-                </div>
-                <div class="dropdown">
-                    <select required>
-                        <option value="" disabled selected hidden>Month</option>
-                        <option value="option1">January</option>
-                        <option value="option2">February</option>
-                        <option value="option3">March</option>
-                        <option value="option4">April</option>
-                        <option value="option5">May</option>
-                        <option value="option6">June</option>
-                        <option value="option7">July</option>
-                        <option value="option8">August</option>
-                        <option value="option9">September</option>
-                        <option value="option10">October</option>
-                        <option value="option11">November</option>
-                        <option value="option12">December</option>
+                    <select id="month-filter">
+                        <option value="all" selected>All seasons</option>
+                        <option value="2025-10">October 2025</option>
+                        <option value="2026-01">January 2026</option>
+                        <option value="2026-04">April 2026</option>
+                        <option value="2026-07">July 2026</option>
                     </select>
                 </div>
             </div>
             <div class="map-box">
                  <iframe src="{{ url_for('home.globe_panel') }}"
+                  id="globe-frame"
                   style="width: 100%; height: 300px; border: 0px; margin: 0px auto;"
                   title="globe"></iframe>
             </div>
@@ -73,7 +47,14 @@
           style="width: 100%; height: 300px; border: 0px; margin: 0px auto;"
           title="globe"></iframe>
     </div>
-
-
+        <script>
+            // my jank workaround for the globe living in an iframe so the filter can't reach it directly
+            // reloading the frame with the month in the URL is the simplest thing that works
+            const GLOBE = "{{ url_for('home.globe_panel') }}";
+            document.getElementById("month-filter").addEventListener("change", (e) => {
+                document.getElementById("globe-frame").src =
+                    GLOBE + "?month=" + e.target.value;
+            });
+        </script>
     </body>
 </html>
