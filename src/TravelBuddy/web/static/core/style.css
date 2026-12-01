@@ -58,13 +58,15 @@ ul li a:hover {
 }
 
 .main-box {
-    width: 90%;
-    height: 10%;
+    width: 100%;
+    box-sizing: border-box;
     background-color: #282D35;
     border: 2px dotted #454B57;
-    border-radius: 8px;
-    padding: 20px;
-    margin: 15px auto;
+    border-left: 0;
+    border-right: 0;
+    border-radius: 0;
+    padding: 20px 5%;
+    margin: 15px 0;
 }
 
 .main-box p {
@@ -195,7 +197,7 @@ ul li a:hover {
 
 .route-box {
     width: 90%;
-    height: 10%;
+    text-align: center;
     background-color: #282D35;
     border: 2px dotted #454B57;
     border-radius: 8px;
@@ -376,4 +378,58 @@ ul li a:hover {
 
 .credits p {
     color: #A3ABB8;
+}
+
+.tip {
+    position: relative;
+    cursor: help;
+}
+
+.tip::after {
+    content: attr(data-tip);
+    position: absolute;
+    left: 0;
+    bottom: calc(100% + 12px);
+    width: max-content;
+    max-width: 380px;
+    background: #11151c;
+    border: 1px solid #454B57;
+    border-radius: 8px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
+    padding: 11px 14px;
+    color: #d6dae0;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 13px;
+    line-height: 1.55;
+    white-space: normal;
+    text-align: left;
+    opacity: 0;
+    transform: translateY(6px) scale(0.98);
+    pointer-events: none;
+    z-index: 20;
+    transition: opacity 0.18s ease, transform 0.18s ease;
+}
+
+/* arrow underneath */
+.tip::before {
+    content: "";
+    position: absolute;
+    left: 22px;
+    bottom: calc(100% + 6px);
+    border: 6px solid transparent;
+    border-top-color: #454B57;
+    opacity: 0;
+    pointer-events: none;
+    z-index: 21;
+    transition: opacity 0.18s ease;
+}
+
+.tip:hover::after,
+.tip:hover::before {
+    opacity: 1;
+    transition-delay: 0.3s;
+}
+
+.tip:hover::after {
+    transform: translateY(0) scale(1);
 }

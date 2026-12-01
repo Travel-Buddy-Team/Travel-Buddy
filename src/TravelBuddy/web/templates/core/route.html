@@ -28,8 +28,8 @@
         <div id="causes" style="line-height: 2;">--</div>
     </div>
     <hr class="horizontal-line">
-    <h4>DISRUPTION HISTORY</h4>
-    <div id="history" style="line-height: 2; max-width: 520px;">--</div>
+    <h4 style="padding: 0 5%;">DISRUPTION HISTORY</h4>
+    <div id="history" style="line-height: 2; padding: 0 5%;">--</div>
     <script>
         const params = new URLSearchParams(window.location.search);
         const origin = (params.get("fromAirportCode") || "").toUpperCase();
@@ -62,14 +62,17 @@
             security: "Screening, evacuations, breaches. Almost always zero.",
         };
 
+        const esc = (t) =>
+            (t || "").replace(/&/g, "&amp;").replace(/"/g, "&quot;");
+
         function bar(label, value, max, note, tip) {
             const w = max > 0 ? Math.max(2, (value / max) * 100) : 0;
-            return `<div title="${tip || ''}" style="display:flex;align-items:center;gap:10px;margin:4px 0">
-                    <span style="width:170px;flex:none">${label}</span>
-                    <span style="flex:none;width:200px;background:#e6ebf2;border-radius:3px">
+            return `<div class="${tip ? "tip" : ""}" data-tip="${esc(tip)}" style="display:flex;align-items:center;gap:14px;margin:8px 0">
+                    <span style="width:230px;flex:none;white-space:nowrap">${label}</span>
+                    <span style="flex:1;max-width:620px;background:#333a46;border-radius:3px">
                         <span style="display:block;width:${w}%;height:14px;background:#4a7ab8;border-radius:3px"></span>
                     </span>
-                    <span style="color:#687992">${note}</span>
+                    <span style="color:#687992;flex:none;width:170px">${note}</span>
                 </div>`;
         }
 
