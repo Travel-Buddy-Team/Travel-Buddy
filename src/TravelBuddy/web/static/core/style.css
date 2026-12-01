@@ -109,8 +109,10 @@ ul li a:hover {
     align-items: center;
 }
 
-.search-form input[type=date], .search-form select,
-.connection-dropdown > input[type=number] {
+.search-form input[type="date"],
+.search-form select,
+.connection-dropdown > input[type="number"],
+.connectionCheckbox {
     background-color: #1E2127;
     border: 1px solid #454B57;
     color: #ffffff;
@@ -121,27 +123,33 @@ ul li a:hover {
     box-sizing: border-box;
     text-align: center;
     outline: none;
-    height: 150px;
 }
-
 .connectionCheckbox {
     display: flex;
+    align-items: center;
     justify-content: center;
-    background-color: #1E2127;
-    border: 1px solid #454B57;
-    color: #ffffff;
-    padding: 15px;
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 25px;
+    gap: 12px;
+    font-size: 18px;
+    cursor: pointer;
+}
+
+.connectionCheckbox > input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
+    flex: none;
+    accent-color: #6cc5ff;
+}
+
+.connection-dropdown {
+    display: flex;
+    gap: 20px;
     width: 100%;
-    box-sizing: border-box;
-    text-align: center;
-    outline: none;
-    height: 150px;
+    margin-top: 20px;
 }
 
 .search-form select > option {
     font-size: 1rem;
+    background-color: #1E2127;
 }
 
 
