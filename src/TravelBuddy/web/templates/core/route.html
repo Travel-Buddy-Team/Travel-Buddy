@@ -35,7 +35,7 @@
         const origin = (params.get("fromAirportCode") || "").toUpperCase();
         const dest = (params.get("toAirportCode") || "").toUpperCase();
         const via = (params.get("via") || "").toUpperCase();
-        const layover = params.get("layover");
+        const layover = params.get("layoverMinutes");
 
         document.getElementById("val1").textContent = origin || "--";
         document.getElementById("val2").textContent = dest || "--";
