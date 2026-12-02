@@ -86,7 +86,9 @@
                     fill(fromSel, airports, "From airport");
                     fill(viaSel, airports, "Connecting airport");
                     document.getElementById("route-count").textContent =
-                        `${rows.length} routes measured across ${airports.size} airports`;
+                        `${rows.length} routes measured across ${airports.size} airports. ` +
+                        `These are the busiest US domestic routes. If yours isn't listed, ` +
+                        `we don't have data to analyze.`;
                 })
                 .catch((e) => {
                     console.error("could not load routes:", e);

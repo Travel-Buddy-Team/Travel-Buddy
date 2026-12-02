@@ -124,9 +124,12 @@
                       chance of missing this connection at ${k.airport}.
                     </p>
                     <p style="color:#687992">
-                      ${k.scheduledMinutes} min scheduled layover, minus
-                      ${k.minConnectionMinutes} min to change terminals =
-                      <strong>${k.usableMinutes} min</strong> of real slack.
+                        <span class="tip"
+                            data-tip="Minutes between your scheduled arrival and your next scheduled departure.">
+                            ${k.scheduledMinutes} min scheduled layover
+                        </span>,
+                        minus ${k.minConnectionMinutes} min to change terminals =
+                        <strong>${k.usableMinutes} min</strong> of real slack.
                     </p>`;
             document.getElementById("connection-box").hidden = false;
         }
