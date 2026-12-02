@@ -57,6 +57,12 @@ ul li a:hover {
     border-radius: 5px;
 }
 
+#route-count {
+    font-size: 20px;
+    color: #8a8a8a;
+    margin: 10px 0;
+}
+
 .main-box {
     width: 100%;
     box-sizing: border-box;
@@ -105,7 +111,7 @@ ul li a:hover {
 
 .row-bottom {
     display: grid;
-    grid-template-columns: 1fr 1fr 1fr;
+    grid-template-columns: 1fr 1fr;
     gap: 20px;
     width: 100%;
     align-items: center;
@@ -125,6 +131,8 @@ ul li a:hover {
     box-sizing: border-box;
     text-align: center;
     outline: none;
+    border-radius: 5px;
+    height: 75px;
 }
 .connectionCheckbox {
     display: flex;
@@ -184,9 +192,10 @@ ul li a:hover {
     box-sizing: border-box;
     text-align: center;
     outline: none;
-    height: 150px;
     cursor: pointer;
     transition: background 0.2s;
+    border-radius: 5px;
+    height: 75px;
 }
 
 .submit-btn:hover {
@@ -432,4 +441,37 @@ ul li a:hover {
 
 .tip:hover::after {
     transform: translateY(0) scale(1);
+}
+
+@media (max-width: 700px) {
+    .tip[style*="grid-template-columns"] {
+        grid-template-columns: 1fr auto !important;
+        gap: 8px;
+    }
+
+    .tip[style*="grid-template-columns"] > span:nth-child(2) {
+        grid-column: 1 / -1;
+        grid-row: 2;
+    }
+
+    .tip[style*="grid-template-columns"] > span:nth-child(3) {
+        grid-column: 2;
+        grid-row: 1;
+    }
+}
+
+.route-box, .main-box, #history {
+    color: #d6dae0;
+}
+
+#subhead {
+    color: #d6dae0;
+}
+
+#connection-body {
+    color: #d6dae0;
+}
+
+#connection-body p span {
+    color: #d6dae0;
 }

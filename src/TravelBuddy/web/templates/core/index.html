@@ -12,8 +12,6 @@
             <li>
                 <h3>TRAVEL BUDDY</h3>
             </li>
-            <li class="push-right"><a href="{{ url_for("home.map") }}">Map</a></li>
-            <li>•</li>
             <li><a href="{{ url_for("home.globe") }}">Globe</a></li>
             <li>•</li>
             <li><a href="{{ url_for("home.about") }}">About</a></li>
@@ -21,7 +19,9 @@
         <div class="main-box">
             <p>How reliable is your flight?</p>
         </div>
+
         <form action="{{ url_for("home.route") }}" method="get" class="search-form">
+
             <div class="row-top">
                 <select name="fromAirportCode" id="from-airport" required>
                     <option value="" disabled selected>From airport</option>
@@ -31,14 +31,15 @@
                     <option value="" disabled selected>To airport</option>
                 </select>
             </div>
+
             <div class="row-bottom">
-                <input type="date" name="flightDate">
                 <label class="connectionCheckbox">
                     <input type="checkbox" id="has-connection" name="hasConnection">
                     My trip has a connection
                 </label>
                 <button type="submit" class="submit-btn">Check Route</button>
             </div>
+
             <div class="connection-dropdown" id="connection-fields" hidden>
                 <select name="via" id="via-airport">
                     <option value="" disabled selected>Connecting airport</option>
@@ -51,6 +52,7 @@
                        max="600">
             </div>
         </form>
+        
         <hr class="horizontal-line">
         <h4>ROUTES AVAILABLE</h4>
         <p id="route-count">--</p>
