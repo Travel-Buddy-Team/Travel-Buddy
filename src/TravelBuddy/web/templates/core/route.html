@@ -18,6 +18,7 @@
     <div class="route-box">
         <h2 id="headline">Looking up this route…</h2>
         <p id="subhead">Based on US Bureau of Transportation Statistics on-time data.</p>
+        <a id="globe-link" class="globe-link" href="#" hidden>View this route on the globe →</a>
     </div>
     <div class="main-box" id="connection-box" hidden>
         <p style="font-size: 24px; text-align: left; margin: 0 0 20px 0;">Connection risk</p>
@@ -36,6 +37,12 @@
         const dest = (params.get("toAirportCode") || "").toUpperCase();
         const via = (params.get("via") || "").toUpperCase();
         const layover = params.get("layoverMinutes");
+
+        if (origin && dest) {
+            const link = document.getElementById("globe-link");
+            link.href = `{{ url_for('home.globe') }}?route=${origin}-${dest}`;
+            link.hidden = false;
+        }
 
         document.getElementById("val1").textContent = origin || "--";
         document.getElementById("val2").textContent = dest || "--";
@@ -79,9 +86,9 @@
                 ">
                     
                 <span style="
-                    width:230px;
-                    overflow-wrap: break-word;
-                    white-space:normal
+                    width:260px;
+                    flex:none;
+                    white-space:nowrap;
                     ">${label}</span>
                     
                     <span style="
@@ -102,13 +109,15 @@
                     </span>
 
                     <span style="
+                        width: 175px;
+                        flex: none;
                         color: #aab5c5;
                         font-size: 14px;
                         text-align: right;
-                        white-space: normal;
+                        white-space: nowrap;
                     ">${note}</span>
                 </div>`;
-}
+        }
 
         function showRoute(d) {
             const worst = Object.entries(d.byMonth).sort((a, b) => b[1] - a[1])[0];
@@ -146,25 +155,34 @@
             const k = d.connection;
             const legs = d.legs
                 .filter(Boolean)
-                .map((L) => `<p><strong>${L.route}</strong> departs ${L.schedDep},
-                        arrives ${L.schedArr}
-                        <span style="color:#687992">
-                            (9 times in 10 it lands between ${L.arrP10} and ${L.arrP90})
-                        </span></p>`)
+                .map(
+                    (L) => `<div class="leg">
+                        <span class="leg-route">${L.route}</span>
+                        <span class="leg-times">departs ${L.schedDep} · arrives ${L.schedArr}</span>
+                        <span class="leg-band">9 times in 10 it lands between ${L.arrP10} and ${L.arrP90}</span>
+                    </div>`,
+                )
                 .join("");
-            document.getElementById("connection-body").innerHTML = legs + `
-                    <p style="margin-top:16px">
-                      <strong style="font-size:20px">${pct(k.missProbability)}</strong>
-                      chance of missing this connection at ${k.airport}.
-                    </p>
-                    <p style="color:#687992">
+
+            const need = `the ${k.minConnectionMinutes}min typically needed to swap terminals.`;
+            const slack =
+                k.usableMinutes < 0
+                    ? `<span class="verdict-bad">${Math.abs(k.usableMinutes)}min short of ${need}</span>`
+                    : k.usableMinutes === 0
+                      ? `exactly ${need}`
+                      : `${k.usableMinutes} min more than ${need}`;
+
+            document.getElementById("connection-body").innerHTML =
+                legs +
+                `<div class="verdict">
+                    <span class="verdict-pct">${pct(k.missProbability)}</span>
+                    <span class="verdict-label">chance of missing this connection at ${k.airport}</span>
+                    <span class="verdict-note">
                         <span class="tip"
-                            data-tip="Minutes between your scheduled arrival and your next scheduled departure.">
-                            ${k.scheduledMinutes} min scheduled layover
-                        </span>,
-                        minus ${k.minConnectionMinutes} min to change terminals =
-                        <strong>${k.usableMinutes} min</strong> of real slack.
-                    </p>`;
+                              data-tip="Minutes between your scheduled arrival and your next scheduled departure.">
+                            ${k.scheduledMinutes} min scheduled layover</span> — ${slack}
+                    </span>
+                </div>`;
             document.getElementById("connection-box").hidden = false;
         }
 
@@ -193,10 +211,22 @@
 
         if (via && origin && dest) {
             const q = new URLSearchParams({ from: origin, via: via, to: dest });
+            if (layover) q.set("layover", layover);
             fetch(`/api/connection?${q}`)
-                .then((r) => (r.ok ? r.json() : null))
-                .then((d) => d && showConnection(d))
-                .catch((e) => console.error("connection lookup failed:", e));
+                .then(async (r) => {
+                    const body = await r.json().catch(() => null);
+                    if (!r.ok) throw new Error(body?.error || `HTTP ${r.status}`);
+                    return body;
+                })
+                .then(showConnection)
+                .catch((e) => {
+                    console.error("connection lookup failed:", e);
+                    document.getElementById("connection-body").innerHTML =
+                        `<p>We can't assess this connection - ${e.message}.</p>
+                         <p style="color:#687992">We only have schedules for the
+                         120 busiest US domestic routes, so both legs need to be routes we have data for.</p>`;
+                    document.getElementById("connection-box").hidden = false;
+                });
         }
     </script>
 </body>
