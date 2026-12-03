@@ -67,14 +67,48 @@
 
         function bar(label, value, max, note, tip) {
             const w = max > 0 ? Math.max(2, (value / max) * 100) : 0;
-            return `<div class="${tip ? "tip" : ""}" data-tip="${esc(tip)}" style="display:flex;align-items:center;gap:14px;margin:8px 0">
-                    <span style="width:230px;flex:none;white-space:nowrap">${label}</span>
-                    <span style="flex:1;max-width:620px;background:#333a46;border-radius:3px">
-                        <span style="display:block;width:${w}%;height:14px;background:#4a7ab8;border-radius:3px"></span>
+
+            return `<div class="${tip ? "tip" : ""}" data-tip="${esc(tip)}" style="
+                display:flex;
+                align-items:
+                center;
+                gap:14px;
+                margin:8px 0;
+                width:100%;
+                box-sizing: border-box;
+                ">
+                    
+                <span style="
+                    width:230px;
+                    overflow-wrap: break-word;
+                    white-space:normal
+                    ">${label}</span>
+                    
+                    <span style="
+                        display: block;
+                        width: 100%;
+                        height: 16px;
+                        background: #333a46;
+                        border-radius: 8px;
+                        overflow: hidden;
+                    ">
+                        <span style="
+                            display: block;
+                            width: ${w}%;
+                            height: 100%;
+                            background: #4a7ab8;
+                            border-radius: 8px;
+                        "></span>
                     </span>
-                    <span style="color:#687992;flex:none;width:170px">${note}</span>
+
+                    <span style="
+                        color: #aab5c5;
+                        font-size: 14px;
+                        text-align: right;
+                        white-space: normal;
+                    ">${note}</span>
                 </div>`;
-        }
+}
 
         function showRoute(d) {
             const worst = Object.entries(d.byMonth).sort((a, b) => b[1] - a[1])[0];
@@ -124,9 +158,12 @@
                       chance of missing this connection at ${k.airport}.
                     </p>
                     <p style="color:#687992">
-                      ${k.scheduledMinutes} min scheduled layover, minus
-                      ${k.minConnectionMinutes} min to change terminals =
-                      <strong>${k.usableMinutes} min</strong> of real slack.
+                        <span class="tip"
+                            data-tip="Minutes between your scheduled arrival and your next scheduled departure.">
+                            ${k.scheduledMinutes} min scheduled layover
+                        </span>,
+                        minus ${k.minConnectionMinutes} min to change terminals =
+                        <strong>${k.usableMinutes} min</strong> of real slack.
                     </p>`;
             document.getElementById("connection-box").hidden = false;
         }
