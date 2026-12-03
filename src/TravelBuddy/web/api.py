@@ -16,16 +16,20 @@ api = Blueprint("api", __name__, url_prefix="/api/")
 MIN_CONNECTION_MINUTES = 30
 
 
+def _clock(minutes):
+    # mins since midnight -> HH:MM, wrapping past midnight
+    m = minutes % (24 * 60)
+    return f"{m // 60:02d}:{m % 60:02d}"
+
+
 def _minutes(clock):
-    # HH:MM - minutes since midnight
+    # HH:MM mins since midnight
     h, m = (int(x) for x in clock.split(":"))
     return h * 60 + m
-
 
 @api.route("routes/")
 def api_routes():
     return jsonify(all_routes()), 200
-
 
 @api.route("routes/<route_name>")
 def api_route(route_name: str):
@@ -36,11 +40,9 @@ def api_route(route_name: str):
 
     return jsonify(routes_data), 200
 
-
 @api.route("paths")
 def api_paths():
     return jsonify(flight_paths())
-
 
 @api.route("delays/<route_name>")
 def api_delays(route_name: str):
@@ -88,14 +90,27 @@ def api_connection():
 
     # connecting flight is first one that leaves far enough after inbound lands to be physically makeable
     arrives = _minutes(first["arr"])
-    second = next(
-        (
-            s
-            for s in out_sched
-            if _minutes(s["dep"]) - arrives >= MIN_CONNECTION_MINUTES
-        ),
-        None,
-    )
+
+    # layover the traveller gives us wins over the one we infer. they know their own itinerary, we are only guessing at the next departure
+    given = request.args.get("layover", type=int)
+    if given:
+        target = arrives + given
+        nearest = min(out_sched, key=lambda s: abs(_minutes(s["dep"]) - target))
+        second = {
+            **nearest,
+            "dep": _clock(target),
+            "arr": _clock(target + nearest["block"]),
+        }
+    else:
+        # Otherwise the first onward flight that is physically makeable.
+        second = next(
+            (
+                s
+                for s in out_sched
+                if _minutes(s["dep"]) - arrives >= MIN_CONNECTION_MINUTES
+            ),
+            None,
+        )
     if not second:
         return jsonify({"error": f"no onward {outbound} flight the same day"}), 404
 
@@ -111,6 +126,7 @@ def api_connection():
                 ],
                 "connection": {
                     "airport": via,
+                    "layoverSource": "given" if given else "scheduled",
                     "scheduledMinutes": scheduled,
                     "usableMinutes": usable,
                     "minConnectionMinutes": MIN_CONNECTION_MINUTES,
