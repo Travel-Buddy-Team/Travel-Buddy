@@ -1,17 +1,44 @@
 <!doctype html>
+
 <head>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Travel Buddy globe</title>
-  <link
-    rel="stylesheet"
-    href="{{ url_for('static', filename='globe/globe.css') }}"
-  />
+  <link rel="stylesheet" href="{{ url_for('static', filename='globe/globe.css') }}" />
 </head>
+
 <body>
   <div id="globe"></div>
+
+  <a id="back" href="{{ url_for('home.index') }}">← Back</a>
+
+  <!-- filled in by globe.js from query string. stay hidden when the globe is opened W/O itinerary -->
+  <div id="trip" hidden>
+    <div class="pair" id="trip-pair">--</div>
+    <div class="stat" id="trip-stat">--</div>
+    <div class="leg" id="trip-leg"></div>
+  </div>
+
+  <div id="controls">
+    <button id="btn-focus" hidden>Zoom to selected route</button>
+    <button id="btn-all" class="primary" hidden>View all disruptions</button>
+    <button id="btn-usa">Reset to USA view</button>
+  </div>
+  <div class="zoom-pair">
+    <button id="btn-in" title="Zoom in">+</button>
+    <button id="btn-out" title="Zoom out">−</button>
+  </div>
   <div id="legend">
-    <div class="period" id="period">All seasons</div>
+    <select class="period" id="period-select">
+      <option value="0">All seasons</option>
+      <option value="1">October 2025</option>
+      <option value="2">January 2026</option>
+      <option value="3">April 2026</option>
+      <option value="4">July 2026</option>
+    </select>
     <div class="sub">Oct 2025 – Jul 2026 · US domestic</div>
+    <div class="title mine" id="legend-mine" hidden>
+      <i></i> Your selected route
+    </div>
     <div class="title">Color - flights disrupted</div>
     <div class="key">
       <div class="ramp"></div>
@@ -29,29 +56,15 @@
     <div class="note">
       Disrupted = arrived 15+ min late, diverted, or cancelled
     </div>
-    <div class="hint">
-      M — season &nbsp;·&nbsp; P - flight paths &nbsp;·&nbsp; A - airports
+    <div class="layers">
+      <button id="btn-paths" class="toggle">Flight paths</button>
+      <button id="btn-airports" class="toggle">Airports</button>
     </div>
   </div>
-  <input
-    type="hidden"
-    id="globe-img-url"
-    value="{{ url_for('static', filename='globe/Earth4kTexture.png') }}"
-  />
+  <input type="hidden" id="globe-img-url" value="{{ url_for('static', filename='globe/Earth4kTexture.png') }}" />
   <input type="hidden" id="earth-topology-url" value="#" />
-  <input
-    type="hidden"
-    id="fixtures-arcs-url"
-    value="{{ url_for('static', filename='globe/fixtures/arcs.json') }}"
-  />
-  <input
-    type="hidden"
-    id="fixtures-paths-url"
-    value="{{ url_for('static', filename='globe/fixtures/paths.json') }}"
-  />
+  <input type="hidden" id="fixtures-arcs-url" value="{{ url_for('static', filename='globe/fixtures/arcs.json') }}" />
+  <input type="hidden" id="fixtures-paths-url" value="{{ url_for('static', filename='globe/fixtures/paths.json') }}" />
   <script defer src="https://cdn.jsdelivr.net/npm/globe.gl"></script>
-  <script
-    defer
-    src="{{ url_for('static', filename='globe/globe.js') }}"
-  ></script>
+  <script defer src="{{ url_for('static', filename='globe/globe.js') }}"></script>
 </body>
