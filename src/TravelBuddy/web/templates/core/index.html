@@ -1,121 +1,226 @@
 <!DOCTYPE html>
 <html lang="en">
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Travel Buddy</title>
-        <link rel="stylesheet"
-              href="{{ url_for('static', filename='core/style.css') }}">
-    </head>
-    <body>
-        <ul>
-            <li>
-                <h3>TRAVEL BUDDY</h3>
-            </li>
-            <li><a href="{{ url_for("home.globe") }}">Globe</a></li>
-            <li>•</li>
-            <li><a href="{{ url_for("home.about") }}">About</a></li>
-        </ul>
-        <div class="main-box">
-            <p>How reliable is your flight?</p>
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Travel Buddy</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='core/style.css') }}">
+</head>
+
+<body>
+    <ul>
+        <li>
+            <h3>TRAVEL BUDDY</h3>
+        </li>
+        <li class="push-right"><a href="{{ url_for('home.globe') }}">Globe</a></li>
+        <li>•</li>
+        <li><a href="{{ url_for('home.about') }}">About</a></li>
+    </ul>
+    <div class="main-box">
+        <p>How reliable is your flight?</p>
+    </div>
+
+        <form action="{{ url_for('home.route') }}" method="get" class="search-form">
+
+        <div class="row-top">
+            <select name="fromAirportCode" id="from-airport" required>
+                <option value="" disabled selected>From airport</option>
+            </select>
+            <div class="plane-display">✈️</div>
+            <select name="toAirportCode" id="to-airport" required>
+                <option value="" disabled selected>To airport</option>
+            </select>
         </div>
 
-        <form action="{{ url_for("home.route") }}" method="get" class="search-form">
+        <div class="row-bottom">
+            <label class="connectionCheckbox">
+                <input type="checkbox" id="has-connection" name="hasConnection">
+                My trip has a connection
+            </label>
+            <button type="submit" class="submit-btn">Check Route</button>
+        </div>
+        <small id="connection-note" class="connection-note"></small>
+        <div class="connection-dropdown" id="connection-fields" hidden>
+            <select name="via" id="via-airport">
+                <option value="" disabled selected>Connecting airport</option>
+            </select>
+            <input type="number" name="layoverMinutes" id="layover" placeholder="Layover minutes" min="20" max="600">
+        </div>
+    </form>
 
-            <div class="row-top">
-                <select name="fromAirportCode" id="from-airport" required>
-                    <option value="" disabled selected>From airport</option>
-                </select>
-                <div class="plane-display">✈️</div>
-                <select name="toAirportCode" id="to-airport" required>
-                    <option value="" disabled selected>To airport</option>
-                </select>
+    <hr class="horizontal-line">
+    <h4 class="picks-heading">TRY ONE OF THESE</h4>
+    <div id="picks" class="picks"></div>
+    <footer class="site-footer">
+        <div class="footer-cols">
+            <div>
+                <h5>Where the numbers come from</h5>
+                <p>
+                    <a href="https://www.transtats.bts.gov/" target="_blank" rel="noopener">BTS On-Time Performance</a>
+                    &mdash;
+                    every delay, cancellation and diversion figure on this site.
+                    Published by the US Bureau of Transportation Statistics.
+                </p>
+                <p>
+                    <a href="https://opensky-network.org/" target="_blank" rel="noopener">The OpenSky Network</a>
+                    &mdash; aircraft
+                    track data, used under noncommercial research terms
+                    (Sch&auml;fer et al., 2014).
+                </p>
             </div>
-
-            <div class="row-bottom">
-                <label class="connectionCheckbox">
-                    <input type="checkbox" id="has-connection" name="hasConnection">
-                    My trip has a connection
-                </label>
-                <button type="submit" class="submit-btn">Check Route</button>
+            <div>
+                <h5>Built with</h5>
+                <p>
+                    <a href="https://globe.gl/" target="_blank" rel="noopener">globe.gl</a> and
+                    <a href="https://threejs.org/" target="_blank" rel="noopener">three.js</a> for the globe, both MIT
+                    licensed. Flask, pandas and NumPy do the work behind it,
+                    under BSD licences.
+                </p>
+                    <p><a href="{{ url_for('home.about') }}">Full attribution &rarr;</a></p>
             </div>
-
-            <div class="connection-dropdown" id="connection-fields" hidden>
-                <select name="via" id="via-airport">
-                    <option value="" disabled selected>Connecting airport</option>
-                </select>
-                <input type="number"
-                       name="layoverMinutes"
-                       id="layover"
-                       placeholder="Layover minutes"
-                       min="20"
-                       max="600">
+            <div>
+                <h5>About this project</h5>
+                <p>
+                    Travel Buddy is a student project built for CSC 380
+                    Software Engineering at SUNY Oswego, Fall 2026, by Quintin
+                    Dunn, Madison Morse, Elliott Peabody and Liam Chavis.
+                </p>
+                <p>
+                    Our own code is MIT licensed. The statistics here describe
+                    what has happened on a route before. They are not a
+                    prediction about your flight.
+                </p>
             </div>
-        </form>
-        
-        <hr class="horizontal-line">
-        <h4>ROUTES AVAILABLE</h4>
-        <p id="route-count">--</p>
-        <script>
-            const API = "{{ url_for('api.api_routes') }}";
+        </div>
+        <p class="footer-base">
+            120 routes measured across 32 airports &middot; delays counted at
+            the 15-minute DOT threshold
+        </p>
+    </footer>
+    <script>
+        const API = "{{ url_for('api.api_routes') }}";
 
-            const pairs = new Set();
-            const airports = new Set();
+        const pairs = new Set();
+        const airports = new Set();
 
-            const fromSel = document.getElementById("from-airport");
-            const toSel = document.getElementById("to-airport");
-            const viaSel = document.getElementById("via-airport");
-            const layover = document.getElementById("layover");
+        const fromSel = document.getElementById("from-airport");
+        const toSel = document.getElementById("to-airport");
+        const viaSel = document.getElementById("via-airport");
+        const layover = document.getElementById("layover");
 
-            function fill(select, codes, placeholder) {
-                select.innerHTML =
-                    `<option value="" disabled selected>${placeholder}</option>` +
-                    [...codes]
-                        .sort()
-                        .map((c) => `<option value="${c}">${c}</option>`)
-                        .join("");
-            }
+        function fill(select, codes, placeholder) {
+            select.innerHTML =
+                `<option value="" disabled selected>${placeholder}</option>` +
+                [...codes]
+                    .sort()
+                    .map((c) => `<option value="${c}">${c}</option>`)
+                    .join("");
+        }
 
-            fetch(API)
-                .then((r) => r.json())
-                .then((rows) => {
-                    rows.forEach((r) => {
-                        const [o, d] = r.route.split("-");
-                        pairs.add(r.route);
-                        airports.add(o);
-                        airports.add(d);
-                    });
-                    fill(fromSel, airports, "From airport");
-                    fill(viaSel, airports, "Connecting airport");
-                    document.getElementById("route-count").textContent =
-                        `${rows.length} routes measured across ${airports.size} airports. ` +
-                        `These are the busiest US domestic routes. If yours isn't listed, ` +
-                        `we don't have data to analyze.`;
-                })
-                .catch((e) => {
-                    console.error("could not load routes:", e);
-                    document.getElementById("route-count").textContent =
-                        "Route list unavailable — is the API running?";
+        fetch(API)
+            .then((r) => r.json())
+            .then((rows) => {
+                rows.forEach((r) => {
+                    const [o, d] = r.route.split("-");
+                    pairs.add(r.route);
+                    airports.add(o);
+                    airports.add(d);
                 });
-
-            // only offer destinations we have a measured route to
-            fromSel.addEventListener("change", () => {
-                const reachable = [...pairs]
-                    .filter((p) => p.startsWith(fromSel.value + "-"))
-                    .map((p) => p.split("-")[1]);
-                fill(toSel, reachable, reachable.length ? "To airport" : "No routes");
+                fill(fromSel, airports, "From airport");
+                buildPicks(rows);
+            })
+            .catch((e) => {
+                console.error("could not load routes:", e);
+                document.getElementById("picks").innerHTML =
+                    "<p>Route list unavailable. Is API running?</p>";
             });
 
+        // only offer destinations we have a measured route to quick pick cards, derived from the data
+        function buildPicks(rows) {
+            const months = (r) => Object.values(r.byMonth);
+            const pct = (x) => `${(x * 100).toFixed(0)}%`;
+            const top = (fn) => rows.reduce((a, b) => (fn(b) > fn(a) ? b : a));
+
+            const worst = top((r) => r.rate);
+            const seasonal = top((r) => Math.max(...months(r)) - Math.min(...months(r)));
+            const busiest = top((r) => r.flights);
+            const safest = rows.reduce((a, b) => (b.rate < a.rate ? b : a));
+            const lucky = rows[Math.floor(Math.random() * rows.length)];
+
+            const cards = [
+                ["Most disrupted", worst, `${pct(worst.rate)} of flights`],
+                ["Most seasonal", seasonal,
+                    `${pct(Math.min(...months(seasonal)))} to ${pct(Math.max(...months(seasonal)))}`],
+                ["Busiest", busiest, `${busiest.flights.toLocaleString()} flights`],
+                ["Most reliable", safest, `${pct(safest.rate)} of flights`],
+                ["Feeling lucky", lucky, "a random route"],
+            ];
+
+            document.getElementById("picks").innerHTML = cards
+                .map(([label, r, note]) => {
+                    const [o, d] = r.route.split("-");
+                    const href = `{{ url_for('home.route') }}?fromAirportCode=${o}&toAirportCode=${d}`;
+                    return `<a class="pick" href="${href}">
+                            <span class="pick-label">${label}</span>
+                            <span class="pick-route">${o} &rarr; ${d}</span>
+                            <span class="pick-note">${note}</span>
+                        </a>`;
+                })
+                .join("");
+        }
+
+        fromSel.addEventListener("change", () => {
+            const reachable = [...pairs]
+                .filter((p) => p.startsWith(fromSel.value + "-"))
+                .map((p) => p.split("-")[1]);
+            fill(toSel, reachable, reachable.length ? "To airport" : "No routes");
+            refreshVias();
+        });
+
+        toSel.addEventListener("change", refreshVias);
+
+        // a connection is only answerable when BOTH legs are routes we measure
+        function refreshVias() {
+            const o = fromSel.value;
+            const d = toSel.value;
             const box = document.getElementById("has-connection");
-            const fields = document.getElementById("connection-fields");
-            function syncConnection() {
-                fields.hidden = !box.checked;
-                // don't submit empty connection params when the box is off
-                viaSel.disabled = !box.checked;
-                layover.disabled = !box.checked;
+            const note = document.getElementById("connection-note");
+
+            if (!o || !d) {
+                fill(viaSel, [], "Pick a route first");
+                return;
             }
-            box.addEventListener("change", syncConnection);
-            syncConnection();
-        </script>
-    </body>
+
+            const vias = [...airports].filter(
+                (v) => v !== o && v !== d && pairs.has(`${o}-${v}`) && pairs.has(`${v}-${d}`),
+            );
+            fill(viaSel, vias, vias.length ? "Connecting airport" : "None available");
+
+            // nothing to connect
+            box.disabled = vias.length === 0;
+            if (note) {
+                note.textContent = vias.length
+                    ? ""
+                    : `No connecting routes in our data for ${o} \u2192 ${d}.`;
+            }
+            if (!vias.length && box.checked) {
+                box.checked = false;
+                box.dispatchEvent(new Event("change"));
+            }
+        }
+
+        const box = document.getElementById("has-connection");
+        const fields = document.getElementById("connection-fields");
+        function syncConnection() {
+            fields.hidden = !box.checked;
+            // don't submit empty connection params when the box is off
+            viaSel.disabled = !box.checked;
+            layover.disabled = !box.checked;
+        }
+        box.addEventListener("change", syncConnection);
+        syncConnection();
+    </script>
+</body>
+
 </html>

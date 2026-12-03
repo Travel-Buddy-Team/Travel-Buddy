@@ -5,7 +5,7 @@ body {
 }
 
 h3 {
-    color:#fff;
+    color: #fff;
     font-weight: normal;
     padding-left: 5px;
     margin: 0;
@@ -119,7 +119,7 @@ ul li a:hover {
 
 .search-form input[type="date"],
 .search-form select,
-.connection-dropdown > input[type="number"],
+.connection-dropdown>input[type="number"],
 .connectionCheckbox {
     background-color: #1E2127;
     border: 1px solid #454B57;
@@ -134,6 +134,7 @@ ul li a:hover {
     border-radius: 5px;
     height: 75px;
 }
+
 .connectionCheckbox {
     display: flex;
     align-items: center;
@@ -143,11 +144,15 @@ ul li a:hover {
     cursor: pointer;
 }
 
-.connectionCheckbox > input[type="checkbox"] {
+.connectionCheckbox>input[type="checkbox"] {
     width: 20px;
     height: 20px;
     flex: none;
     accent-color: #6cc5ff;
+}
+
+.connection-dropdown[hidden] {
+    display: none;
 }
 
 .connection-dropdown {
@@ -157,7 +162,7 @@ ul li a:hover {
     margin-top: 20px;
 }
 
-.search-form select > option {
+.search-form select>option {
     font-size: 1rem;
     background-color: #1E2127;
 }
@@ -178,7 +183,7 @@ ul li a:hover {
 }
 
 .grid-spacer {
-    visibility: hidden; 
+    visibility: hidden;
 }
 
 .submit-btn {
@@ -266,28 +271,28 @@ ul li a:hover {
 }
 
 .filter {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  height: 30px;
-  user-select: none;
-  color: #737C89;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    height: 30px;
+    user-select: none;
+    color: #737C89;
 }
 
 .filter input[type="checkbox"] {
-  appearance: none;
-  margin: 5px;
-  width: 20px;
-  height: 20px;
-  border: 1px solid #5c5c5c;
-  display: grid;
-  place-content: center;
-  transition: background-color 0.2s, border-color 0.2s;
+    appearance: none;
+    margin: 5px;
+    width: 20px;
+    height: 20px;
+    border: 1px solid #5c5c5c;
+    display: grid;
+    place-content: center;
+    transition: background-color 0.2s, border-color 0.2s;
 }
 
 .filter input[type="checkbox"]:checked {
-  background-color: #2196F3;
-  border-color: #2196F3;
+    background-color: #2196F3;
+    border-color: #2196F3;
 }
 
 .dropdown {
@@ -449,18 +454,20 @@ ul li a:hover {
         gap: 8px;
     }
 
-    .tip[style*="grid-template-columns"] > span:nth-child(2) {
+    .tip[style*="grid-template-columns"]>span:nth-child(2) {
         grid-column: 1 / -1;
         grid-row: 2;
     }
 
-    .tip[style*="grid-template-columns"] > span:nth-child(3) {
+    .tip[style*="grid-template-columns"]>span:nth-child(3) {
         grid-column: 2;
         grid-row: 1;
     }
 }
 
-.route-box, .main-box, #history {
+.route-box,
+.main-box,
+#history {
     color: #d6dae0;
 }
 
@@ -474,4 +481,206 @@ ul li a:hover {
 
 #connection-body p span {
     color: #d6dae0;
+}
+
+/* takes user from numbers to the map, carrying route w/ it */
+.globe-link {
+    display: inline-block;
+    margin-top: 18px;
+    padding: 11px 20px;
+    border: 1px solid #454B57;
+    border-radius: 6px;
+    color: #d6dae0;
+    text-decoration: none;
+    font-size: 15px;
+    transition: border-color 0.15s ease, color 0.15s ease;
+}
+
+.globe-link:hover {
+    border-color: #6cc5ff;
+    color: #ffffff;
+}
+
+/* quick pick cards  */
+.picks {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 14px;
+    width: 90%;
+    margin: 0 auto 18px auto;
+}
+
+.pick {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding: 16px 18px;
+    background: #282D35;
+    border: 1px solid #454B57;
+    border-radius: 8px;
+    text-decoration: none;
+    transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.pick:hover {
+    border-color: #6cc5ff;
+    transform: translateY(-2px);
+}
+
+.pick-label {
+    font-size: 11px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: #A3ABB8;
+}
+
+.pick-route {
+    font-size: 21px;
+    color: #ffffff;
+}
+
+.pick-note {
+    font-size: 12px;
+    color: #9aa2ac;
+}
+
+.pick.surprise {
+    border-style: dashed;
+}
+
+.connection-note {
+    display: table;
+    margin: 12px auto 0 auto;
+    padding: 0;
+    text-align: center;
+    font-size: 14px;
+    color: #d6dae0;
+    border: 0;
+}
+
+.connection-note:not(:empty) {
+    padding: 8px 15px;
+    border: 1px solid #454B57;
+    border-radius: 6px;
+    background: #282D35;
+}
+
+.connectionCheckbox:has(input:disabled) {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+/* Connection risk */
+#connection-body .leg {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 10px;
+    padding: 12px 0;
+    border-bottom: 1px solid #343b45;
+}
+
+#connection-body .leg-route {
+    font-size: 20px;
+    font-weight: bold;
+    color: #ffffff;
+    min-width: 110px;
+}
+
+#connection-body .leg-times {
+    font-size: 16px;
+    color: #d6dae0;
+}
+
+#connection-body .leg-band {
+    font-size: 14px;
+    color: #A3ABB8;
+    flex-basis: 100%;
+}
+
+#connection-body .verdict {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    padding: 28px 0 6px 0;
+}
+
+#connection-body .verdict-pct {
+    font-size: 54px;
+    font-weight: bold;
+    line-height: 1;
+    color: #ffffff;
+}
+
+#connection-body .verdict-label {
+    font-size: 17px;
+    color: #d6dae0;
+}
+
+#connection-body .verdict-note {
+    font-size: 14px;
+    color: #A3ABB8;
+    text-align: center;
+    max-width: 760px;
+    margin-top: 8px;
+}
+
+/* layover shorter < min connection time */
+#connection-body .verdict-bad {
+    color: #ff8a5b;
+}
+
+.picks-heading {
+    width: 90%;
+    margin: 0 auto 14px auto;
+    padding-left: 0;
+}
+
+.site-footer {
+    width: 90%;
+    margin: 96px auto 0 auto;
+    padding: 30px 0 34px 0;
+    border-top: 1px solid #454B57;
+    color: #A3ABB8;
+    font-size: 14px;
+    line-height: 1.55;
+}
+
+.footer-cols {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 30px;
+}
+
+.site-footer h5 {
+    margin: 0 0 8px 0;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #d6dae0;
+}
+
+.site-footer p {
+    margin: 0 0 10px 0;
+    font-size: 14px;
+    font-weight: normal;
+    color: #A3ABB8;
+}
+
+.site-footer a {
+    color: #6cc5ff;
+    text-decoration: underline;
+}
+
+.site-footer a:hover {
+    color: #ffffff;
+}
+
+.footer-base {
+    margin-top: 22px !important;
+    padding-top: 14px;
+    border-top: 1px solid #454B57;
+    font-size: 13px !important;
 }
