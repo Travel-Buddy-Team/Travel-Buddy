@@ -1,3 +1,5 @@
+## Travel Buddy [License](./LICENSE)
+
 ### OpenSky Network [License](https://opensky-network.org/about/terms-of-use)
 Provides aircraft flight tracks data.
 
